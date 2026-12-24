@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>Crumb &amp; Velvet — Bakery Cake Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+:root{--bg:#fff5f7;--card:#fff;--ink:#3d1530;--muted:#8a5a74;--pink:#ff5d8f;--deep:#7c1d4e;--butter:#ffc94d;--mint:#7fe0c3;--sky:#8ecbff;--line:#ffd6e3;--shadow:0 18px 40px rgba(124,29,78,.14)}
+@media(prefers-color-scheme:dark){:root{--bg:#22101c;--card:#33182a;--ink:#fff0f5;--muted:#d8a7bf;--line:#57263f;--shadow:0 18px 40px rgba(0,0,0,.4)}}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}button{cursor:pointer;min-height:40px}
+a{color:inherit}
+.dots{background-image:radial-gradient(var(--line) 2.2px,transparent 2.3px);background-size:26px 26px}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,44px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:3px dotted var(--line)}
+.logo{font-family:"DM Serif Display",serif;font-size:1.55rem}.logo b{color:var(--pink);font-weight:400}
+nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:800;padding:10px 12px;border-radius:999px}nav .links a:hover{background:var(--line)}
+.cartBtn{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:900}
+.cartBtn span{background:var(--butter);color:#5a3800;border-radius:999px;padding:1px 8px;margin-left:6px}
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:clamp(36px,6vw,84px) clamp(16px,5vw,64px) 90px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:radial-gradient(circle at 22px -6px,transparent 24px,var(--pink) 25px);background-size:44px 44px;opacity:.16}
+.pill{display:inline-block;background:var(--butter);color:#5a3800;font-weight:900;padding:7px 14px;border-radius:999px;transform:rotate(-2deg)}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(2.7rem,7vw,5.4rem);line-height:.98;margin:18px 0}
+h1 em{color:var(--pink)}
+.hero p{font-size:1.12rem;color:var(--muted);max-width:34rem;line-height:1.65;font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{border:0;border-radius:999px;padding:14px 26px;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 12px 24px rgba(255,93,143,.35)}
+.btn.ghost{background:var(--card);border:2px solid var(--line)}
+.stats{display:flex;gap:26px;margin-top:32px;flex-wrap:wrap}.stats b{font-family:"DM Serif Display",serif;font-size:1.7rem;display:block}.stats span{color:var(--muted);font-weight:700;font-size:.85rem}
+.stage{position:relative;display:grid;place-items:center;min-height:420px}
+.blob{position:absolute;width:min(88%,460px);aspect-ratio:1;background:linear-gradient(140deg,#ffd6e3,#ffe9b8 55%,#c9f5e6);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;animation:morph 9s ease-in-out infinite}
+@keyframes morph{50%{border-radius:44% 58% 42% 58%/58% 42% 58% 42%;transform:rotate(6deg)}}
+.bigcake{position:relative;width:min(84%,400px);animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 28px 24px rgba(124,29,78,.25))}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-1deg)}}
+.chip{position:absolute;background:var(--card);border-radius:16px;padding:10px 14px;font-weight:900;box-shadow:var(--shadow);animation:bob 4s ease-in-out infinite}
+.chip.a{top:8%;left:0}.chip.b{bottom:12%;right:0;animation-delay:1.2s}.chip small{display:block;color:var(--muted)}
+.sprinkle{position:absolute;width:9px;height:3px;border-radius:3px;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(560deg)}}
+.marquee{background:var(--deep);color:#ffe3ee;overflow:hidden;padding:13px 0;max-width:100vw}
+.marquee div{display:flex;gap:38px;white-space:nowrap;font-weight:900;animation:scroll 22s linear infinite;width:max-content}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:clamp(48px,7vw,88px) clamp(16px,5vw,64px)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(2rem,4.5vw,3.2rem)}h2 em{color:var(--pink)}
+.head p{color:var(--muted);font-weight:600;max-width:28rem;line-height:1.6}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-weight:900}
+.filters button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border-radius:26px;padding:20px;box-shadow:var(--shadow);transition:transform .25s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg)}
+.card .art{height:150px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px}
+.card .art svg{width:118px;transition:transform .3s}.card:hover .art svg{transform:scale(1.1) rotate(-3deg)}
+.card h3{font-size:1.12rem}.card p{color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.5;margin:6px 0 14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:"DM Serif Display",serif;font-size:1.35rem;color:var(--deep)}
+@media(prefers-color-scheme:dark){.price{color:var(--butter)}}
+.add{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:900}
+.tag{font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
+/* builder */
+.builder{background:var(--deep);color:#fff;border-radius:clamp(24px,4vw,48px);margin:0 clamp(10px,3vw,36px);padding:clamp(30px,5vw,60px)}
+.builder h2 em{color:var(--butter)}.builder .head p{color:#f3c3d7}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.preview{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);border-radius:28px;padding:26px;text-align:center}
+.preview svg{width:min(88%,340px)}
+.msg{font-family:"DM Serif Display",serif;font-style:italic;font-size:1.35rem;color:var(--butter);min-height:1.6em}
+.opt{margin-bottom:20px}.opt>span{display:block;font-weight:900;margin-bottom:10px}
+.opts{display:flex;gap:9px;flex-wrap:wrap}
+.opts button{border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:9px 16px;font-weight:800}
+.opts button.on{background:var(--butter);border-color:var(--butter);color:#5a3800}
+.sw{width:44px;height:44px;border-radius:50%!important;padding:0!important;border:3px solid rgba(255,255,255,.5)!important}
+.sw.on{border-color:#fff!important;transform:scale(1.14)}
+.builder input[type=text]{width:100%;padding:14px 16px;border-radius:14px;border:0;font-weight:700}
+.bprice{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:8px}
+.bprice b{font-family:"DM Serif Display",serif;font-size:2.1rem;font-weight:400}
+/* occasions + reviews */
+.occ{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.occ article{border-radius:24px;padding:26px;color:#3d1530}
+.occ h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.5rem;margin:10px 0 6px}
+.occ p{font-weight:600;line-height:1.55}.occ .ico{font-size:2rem}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.rev{background:var(--card);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.stars{color:#f5a623;letter-spacing:2px}.rev p{line-height:1.65;font-weight:600;margin:10px 0}.rev b{color:var(--pink)}
+footer{background:var(--deep);color:#f3c3d7;padding:46px clamp(16px,5vw,64px) 60px;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+footer .logo{color:#fff}footer p{line-height:1.7;font-weight:600;max-width:22rem}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(40,8,28,.55);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:var(--card);z-index:90;transform:translateX(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1),visibility .35s;display:flex;flex-direction:column;padding:22px}
+.drawer.open{transform:none;visibility:visible}
+.drawer h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:1.7rem}
+.items{flex:1;overflow:auto;margin:16px 0}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:2px dotted var(--line)}
+.item .grow{flex:1}.item small{color:var(--muted);font-weight:700;display:block}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:900}
+.drawer input,.drawer select{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--bg);color:var(--ink);font-weight:700}
+.total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:900;padding:12px 0}
+.checkout{width:100%;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:15px;font-weight:900;font-size:1.05rem}
+.x{margin-left:auto;border:0;background:var(--bg);color:var(--ink);width:40px;height:40px;border-radius:50%;font-weight:900}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--deep);color:#fff;padding:14px 22px;border-radius:999px;font-weight:900;z-index:120;transition:.35s;opacity:0;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:110;background:rgba(40,8,28,.6);padding:16px}
+.modal.open{display:grid}
+.slip{background:var(--card);border-radius:24px;padding:28px;max-width:440px;width:100%;max-height:88dvh;overflow:auto}
+.slip pre{white-space:pre-wrap;font-family:inherit;font-weight:700;line-height:1.7;background:var(--bg);padding:16px;border-radius:14px;margin:14px 0}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){.hero,.bgrid{grid-template-columns:1fr}.stage{min-height:340px}nav .links a:not(:last-child){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head>
+<body>
+<nav><div class="logo">Crumb <b>&amp;</b> Velvet</div>
+<div class="links"><a href="#menu">Menu</a><a href="#builder">Cake Builder</a><a href="#occasions">Occasions</a>
+<button class="cartBtn" id="openCart">Basket<span id="count">0</span></button></div></nav>
+
+<header class="hero dots" id="hero">
+<div><span class="pill">Fresh from the oven · Same-day delivery</span>
+<h1>Cakes that make the <em>whole room</em> smile.</h1>
+<p>Small-batch cakes, cupcakes and pastries baked every morning. Pick a favourite from the counter — or design your own three-tier showpiece in the builder below.</p>
+<div class="cta"><a class="btn pink" href="#builder">Design my cake</a><a class="btn ghost" href="#menu">See the counter</a></div>
+<div class="stats"><div><b>12k+</b><span>cakes delivered</span></div><div><b>4.9★</b><span>2,300 reviews</span></div><div><b>90 min</b><span>express bake</span></div></div></div>
+<div class="stage"><div class="blob"></div><div class="bigcake" id="heroCake"></div>
+<div class="chip a">Strawberry Cloud<small>Bestseller · Rs 2,450</small></div>
+<div class="chip b">Baked at 6 AM<small>Never frozen, ever</small></div></div>
+</header>
+
+<div class="marquee"><div id="mq"></div></div>
+
+<section id="menu"><div class="head reveal"><h2>Today at the <em>counter</em></h2><p>Everything is baked in small batches. When a tray sells out, it comes back tomorrow morning.</p></div>
+<div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+
+<section class="builder" id="builder"><div class="head"><h2>Build your <em>dream cake</em></h2><p>Three tiers, your colours, your message piped on top. Price updates as you play.</p></div>
+<div class="bgrid">
+<div class="preview"><div id="preview"></div><div class="msg" id="msgOut">Happy Birthday!</div><p id="summary" style="color:#f3c3d7;font-weight:700"></p></div>
+<div>
+<div class="opt"><span>1 · Size</span><div class="opts" data-k="size"></div></div>
+<div class="opt"><span>2 · Sponge flavour</span><div class="opts" data-k="flavour"></div></div>
+<div class="opt"><span>3 · Frosting colour</span><div class="opts" data-k="frost"></div></div>
+<div class="opt"><span>4 · Topping</span><div class="opts" data-k="top"></div></div>
+<div class="opt"><span>5 · Message on the cake</span><input type="text" id="msgIn" maxlength="34" value="Happy Birthday!" placeholder="Type your message…"></div>
+<div class="bprice"><div><small style="color:#f3c3d7;font-weight:800">TOTAL</small><br><b id="bTotal"></b></div>
+<button class="btn" style="background:var(--butter);color:#5a3800" id="addCustom">Add my cake to basket</button></div>
+</div></div></section>
+
+<section id="occasions"><div class="head reveal"><h2>For every <em>sweet occasion</em></h2><p>Tell us the day, we handle the layers, candles and the box with the ribbon.</p></div>
+<div class="occ">
+<article style="background:#ffd6e3"><div class="ico">🎂</div><h3>Birthdays</h3><p>Name piped in chocolate, candles and a sparkler in every box, free.</p></article>
+<article style="background:#ffe9b8"><div class="ico">💍</div><h3>Weddings</h3><p>Tasting box for two, then a tiered centrepiece matched to your flowers.</p></article>
+<article style="background:#c9f5e6"><div class="ico">🧁</div><h3>Office treats</h3><p>Cupcake dozens with your logo on top. Friday delivery slots fill fast.</p></article>
+<article style="background:#d8ecff"><div class="ico">👶</div><h3>Baby showers</h3><p>Pastel layers with a surprise colour inside for the big reveal.</p></article>
+</div></section>
+
+<section style="padding-top:0"><div class="head reveal"><h2>Sweet words from <em>sweet people</em></h2></div>
+<div class="revs">
+<div class="rev"><div class="stars">★★★★★</div><p>“Ordered at 10, cake at my door by lunch. The strawberry cloud tastes like actual strawberries, not syrup.”</p><b>Ayesha K.</b> · Gulberg</div>
+<div class="rev"><div class="stars">★★★★★</div><p>“Built a mint three-tier for my daughter in the builder. It arrived looking exactly like the preview.”</p><b>Danish R.</b> · DHA</div>
+<div class="rev"><div class="stars">★★★★★</div><p>“Our office Friday cupcakes are now a ritual. Not one dry crumb in six months.”</p><b>Mehwish S.</b> · Cantt</div>
+</div></section>
+
+<footer><div><div class="logo">Crumb <b style="color:var(--pink)">&amp;</b> Velvet</div><p>14 Baker's Lane, open daily 8 AM – 11 PM. Custom cakes need 24 hours; counter cakes ride out in 90 minutes.</p></div>
+<div><p><b style="color:#fff">Order</b><br>WhatsApp 0300 1234567<br>hello@crumbandvelvet.example</p></div>
+<div><p><b style="color:#fff">Good to know</b><br>Eggless &amp; gluten-free options<br>Free delivery over Rs 3,000</p></div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Basket">
+<div style="display:flex;align-items:center"><h3>Your basket</h3><button class="x" id="closeCart">✕</button></div>
+<div class="items" id="items"></div>
+<input id="cName" placeholder="Your name"><input id="cPhone" placeholder="Phone / WhatsApp">
+<select id="cWhen"><option>As soon as possible (90 min)</option><option>Today evening</option><option>Tomorrow morning</option><option>Pickup from shop</option></select>
+<div class="total"><span>Total</span><span id="dTotal">Rs 0</span></div>
+<button class="checkout" id="checkout">Place order</button>
+<p style="color:var(--muted);font-weight:700;font-size:.85rem;margin-top:10px;text-align:center">Cash on delivery · Free delivery over Rs 3,000</p>
+</aside>
+
+<div class="modal" id="modal"><div class="slip"><h3 style="font-family:'DM Serif Display',serif;font-weight:400;font-size:1.6rem">Order placed 🎉</h3>
+<pre id="slipText"></pre>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pink" id="copySlip">Copy order slip</button><button class="btn ghost" id="closeModal">Done</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var rs=function(n){return "Rs "+n.toLocaleString("en-PK")};
+/* ---- cake illustration generator ---- */
+function cakeSVG(c1,c2,c3,top){
+ var tops="";
+ if(top==="cherry"){tops='<circle cx="70" cy="34" r="9" fill="#d90429"/><circle cx="100" cy="28" r="10" fill="#ef233c"/><circle cx="130" cy="34" r="9" fill="#d90429"/><path d="M100 18 q6-10 14-12" stroke="#2d6a4f" stroke-width="3" fill="none"/>'}
+ else if(top==="berry"){tops='<circle cx="72" cy="36" r="8" fill="#4361ee"/><circle cx="100" cy="30" r="9" fill="#7209b7"/><circle cx="128" cy="36" r="8" fill="#4361ee"/><circle cx="86" cy="40" r="6" fill="#f72585"/><circle cx="114" cy="40" r="6" fill="#f72585"/>'}
+ else if(top==="choco"){tops='<rect x="82" y="14" width="12" height="30" rx="4" fill="#5a3317" transform="rotate(-14 88 29)"/><rect x="106" y="14" width="12" height="30" rx="4" fill="#7a4a21" transform="rotate(14 112 29)"/>'}
+ else{tops='<g stroke-width="4" stroke-linecap="round"><line x1="66" y1="34" x2="76" y2="28" stroke="#ff5d8f"/><line x1="92" y1="30" x2="102" y2="36" stroke="#ffc94d"/><line x1="118" y1="34" x2="128" y2="28" stroke="#4361ee"/><line x1="80" y1="42" x2="90" y2="38" stroke="#06d6a0"/><line x1="108" y1="42" x2="118" y2="38" stroke="#f72585"/></g>'}
+ function tier(x,y,w,h,c){var drip="M"+x+" "+y;for(var i=0;i<5;i++){var dx=x+w*(i+.5)/5;drip+=" q "+(w/10)+" "+(h*.55)+" "+(w/5)+" 0"}return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+c+'"/><path d="'+drip+' L'+(x+w)+' '+(y-4)+' L'+x+' '+(y-4)+' Z" fill="rgba(255,255,255,.55)"/>'}
+ return '<svg viewBox="0 0 200 190" role="img" aria-label="Cake illustration">'+tops+
+  tier(55,44,90,34,c1)+tier(38,80,124,38,c2)+tier(20,120,160,42,c3)+
+  '<ellipse cx="100" cy="172" rx="88" ry="10" fill="rgba(124,29,78,.18)"/><rect x="92" y="168" width="16" height="8" fill="#c9a227"/></svg>';
+}
+document.getElementById("heroCake").innerHTML=cakeSVG("#ffb3c9","#ff8fab","#ff5d8f","cherry");
+/* sprinkles */
+(function(){var hero=document.getElementById("hero"),cols=["#ff5d8f","#ffc94d","#7fe0c3","#8ecbff","#b388ff"];
+for(var i=0;i<26;i++){var s=document.createElement("span");s.className="sprinkle";s.style.background=cols[i%5];s.style.left=(Math.random()*100)+"%";s.style.top=(-4-Math.random()*30)+"%";s.style.animationDuration=(7+Math.random()*8)+"s";s.style.animationDelay=(Math.random()*8)+"s";hero.appendChild(s)}})();
+/* marquee */
+(function(){var t="STRAWBERRY CLOUD ✦ CHOCOLATE FUDGE ✦ RED VELVET ✦ PISTACHIO ROSE ✦ LEMON DRIZZLE ✦ SALTED CARAMEL ✦ ";
+document.getElementById("mq").innerHTML="<span>"+t.repeat(3)+"</span><span>"+t.repeat(3)+"</span>"})();
+/* ---- menu ---- */
+var MENU=[
+ {n:"Strawberry Cloud Cake",c:"Cakes",p:2450,d:"Vanilla sponge, fresh strawberries, whipped mascarpone.",cols:["#ffb3c9","#ff8fab","#ff5d8f"],top:"cherry",bg:"#ffe3ee",tag:"Bestseller"},
+ {n:"Midnight Fudge Cake",c:"Cakes",p:2750,d:"70% dark chocolate layers with a molten fudge centre.",cols:["#8a5a33","#6b3f1d","#4a2a10"],top:"choco",bg:"#f3e2cf",tag:"Rich & dark"},
+ {n:"Pistachio Rose Cake",c:"Cakes",p:3200,d:"Pistachio sponge, rose cream, crushed nuts on top.",cols:["#b7e4c7","#95d5b2","#74c69d"],top:"berry",bg:"#e2f5e9",tag:"Signature"},
+ {n:"Lemon Drizzle Cake",c:"Cakes",p:2100,d:"Bright lemon sponge soaked in citrus syrup.",cols:["#ffe89a","#ffd94d","#ffc94d"],top:"sprinkle",bg:"#fff3cf",tag:"Light"},
+ {n:"Rainbow Cupcakes ×6",c:"Cupcakes",p:1150,d:"Six vanilla cupcakes, six frosting colours, endless sprinkles.",cols:["#ffc8dd","#bde0fe","#cdb4db"],top:"sprinkle",bg:"#eef4ff",tag:"Kids love it"},
+ {n:"Salted Caramel Cupcakes ×6",c:"Cupcakes",p:1350,d:"Caramel core, sea-salt buttercream, toffee shards.",cols:["#f2c894","#e0a458","#c47f35"],top:"choco",bg:"#fbeed9",tag:"New"},
+ {n:"Berry Cheesecake Slice",c:"Pastries",p:650,d:"Baked cheesecake, biscuit base, glossy berry compote.",cols:["#f1c0e8","#e598d8","#cf6fc0"],top:"berry",bg:"#fbe7f7",tag:"Chilled"},
+ {n:"Butter Croissant",c:"Pastries",p:380,d:"27 layers of French butter, baked at dawn.",cols:["#f6d7a7","#eebd7f","#d99e4f"],top:"sprinkle",bg:"#fdf0da",tag:"Morning"},
+ {n:"Cinnamon Morning Bun",c:"Pastries",p:450,d:"Soft brioche swirl, cinnamon sugar, cream-cheese glaze.",cols:["#eec39a","#dda15e","#bc6c25"],top:"choco",bg:"#f9ead9",tag:"Warm"},
+ {n:"Blueberry Muffin",c:"Cupcakes",p:420,d:"Bursting blueberries under a crunchy sugar top.",cols:["#a8c3f0","#7d9fe0","#5a7fd6"],top:"berry",bg:"#e6eeff",tag:"Fresh"}];
+var cart=[],filter="All";
+var cats=["All","Cakes","Cupcakes","Pastries"];
+document.getElementById("filters").innerHTML=cats.map(function(c){return '<button data-c="'+c+'" class="'+(c==="All"?"on":"")+'">'+c+'</button>'}).join("");
+document.querySelectorAll("#filters button").forEach(function(b){b.onclick=function(){filter=b.dataset.c;
+ document.querySelectorAll("#filters button").forEach(function(x){x.classList.toggle("on",x===b)});renderMenu()}});
+function renderMenu(){
+ document.getElementById("grid").innerHTML=MENU.filter(function(m){return filter==="All"||m.c===filter}).map(function(m){
+  var i=MENU.indexOf(m);
+  return '<article class="card"><div class="art" style="background:'+m.bg+'">'+cakeSVG(m.cols[0],m.cols[1],m.cols[2],m.top)+'</div>'+
+  '<span class="tag">'+m.tag+'</span><h3>'+m.n+'</h3><p>'+m.d+'</p>'+
+  '<div class="row"><span class="price">'+rs(m.p)+'</span><button class="add" data-i="'+i+'">Add +</button></div></article>'}).join("");
+ document.querySelectorAll(".add").forEach(function(b){b.onclick=function(){addToCart(MENU[+b.dataset.i].n,MENU[+b.dataset.i].p)}});
+}
+renderMenu();
+/* ---- builder ---- */
+var OPTS={
+ size:[["1 lb · serves 6",1800],["2 lb · serves 12",3200],["3 lb · serves 20",4500]],
+ flavour:[["Vanilla bean",0],["Chocolate fudge",300],["Red velvet",400],["Pistachio rose",600]],
+ frost:[["Blush pink","#ff8fab"],["Butter yellow","#ffc94d"],["Mint","#7fe0c3"],["Sky blue","#8ecbff"],["Lavender","#b388ff"],["Cocoa","#8a5a33"]],
+ top:[["Cherries","cherry",250],["Fresh berries","berry",450],["Chocolate shards","choco",350],["Rainbow sprinkles","sprinkle",150]]};
+var sel={size:1,flavour:0,frost:0,top:0};
+function shade(hex,f){var n=parseInt(hex.slice(1),16),r=Math.min(255,Math.max(0,((n>>16)&255)+f)),g=Math.min(255,Math.max(0,((n>>8)&255)+f)),b=Math.min(255,Math.max(0,(n&255)+f));return "rgb("+r+","+g+","+b+")"}
+function renderOpts(){
+ document.querySelectorAll(".opts").forEach(function(box){
+  var k=box.dataset.k;
+  box.innerHTML=OPTS[k].map(function(o,i){
+   if(k==="frost")return '<button class="sw'+(sel[k]===i?" on":"")+'" data-k="'+k+'" data-i="'+i+'" style="background:'+o[1]+'" aria-label="'+o[0]+'" title="'+o[0]+'"></button>';
+   var extra=k==="size"?" · "+rs(o[1]):(o[k==="top"?2:1]>0?" +"+rs(o[k==="top"?2:1]):"");
+   return '<button class="'+(sel[k]===i?"on":"")+'" data-k="'+k+'" data-i="'+i+'">'+o[0]+extra+'</button>'}).join("");
+ });
+ document.querySelectorAll(".opts button").forEach(function(b){b.onclick=function(){sel[b.dataset.k]=+b.dataset.i;renderOpts();renderCake()}});
+}
+function cakePrice(){return OPTS.size[sel.size][1]+OPTS.flavour[sel.flavour][1]+OPTS.top[sel.top][2]}
+function renderCake(){
+ var base=OPTS.frost[sel.frost][1];
+ document.getElementById("preview").innerHTML=cakeSVG(shade(base,45),base,shade(base,-35),OPTS.top[sel.top][1]);
+ document.getElementById("summary").textContent=OPTS.size[sel.size][0]+" · "+OPTS.flavour[sel.flavour][0]+" · "+OPTS.frost[sel.frost][0]+" · "+OPTS.top[sel.top][0];
+ document.getElementById("bTotal").textContent=rs(cakePrice());
+}
+renderOpts();renderCake();
+document.getElementById("msgIn").addEventListener("input",function(e){document.getElementById("msgOut").textContent=e.target.value||"Your message here"});
+document.getElementById("addCustom").onclick=function(){
+ var msg=document.getElementById("msgIn").value.trim();
+ addToCart("Custom cake — "+OPTS.size[sel.size][0].split("·")[0].trim()+", "+OPTS.flavour[sel.flavour][0]+(msg?' ("'+msg+'")':""),cakePrice());
+};
+/* ---- cart ---- */
+function toast(t){var el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("show")},2600)}
+function addToCart(name,price){
+ var f=cart.find(function(x){return x.n===name});
+ if(f)f.q++;else cart.push({n:name,p:price,q:1});
+ renderCart();toast("Added to basket · "+name);
+}
+function renderCart(){
+ var count=cart.reduce(function(s,x){return s+x.q},0),total=cart.reduce(function(s,x){return s+x.q*x.p},0);
+ document.getElementById("count").textContent=count;
+ document.getElementById("dTotal").textContent=rs(total)+(total>0&&total<3000?" + delivery Rs 250":"");
+ document.getElementById("items").innerHTML=cart.length?cart.map(function(x,i){
+  return '<div class="item"><div class="grow"><b>'+x.n+'</b><small>'+rs(x.p)+' each</small></div>'+
+  '<div class="qty"><button data-a="-" data-i="'+i+'">−</button><b>'+x.q+'</b><button data-a="+" data-i="'+i+'">+</button></div>'+
+  '<b>'+rs(x.p*x.q)+'</b></div>'}).join("")
+  :'<p style="color:var(--muted);font-weight:700;text-align:center;padding:34px 0">Your basket is empty.<br>The counter is full though 🍰</p>';
+ document.querySelectorAll(".qty button").forEach(function(b){b.onclick=function(){
+  var it=cart[+b.dataset.i];it.q+=b.dataset.a==="+"?1:-1;if(it.q<1)cart.splice(+b.dataset.i,1);renderCart()}});
+}
+renderCart();
+var drawer=document.getElementById("drawer"),overlay=document.getElementById("overlay");
+function setDrawer(o){drawer.classList.toggle("open",o);overlay.classList.toggle("open",o)}
+document.getElementById("openCart").onclick=function(){setDrawer(true)};
+document.getElementById("closeCart").onclick=function(){setDrawer(false)};
+overlay.onclick=function(){setDrawer(false)};
+document.getElementById("checkout").onclick=function(){
+ if(!cart.length){toast("Basket is empty — add something sweet first");return}
+ var name=document.getElementById("cName").value.trim(),phone=document.getElementById("cPhone").value.trim();
+ if(!name||!phone){toast("Please add your name and phone");return}
+ var total=cart.reduce(function(s,x){return s+x.q*x.p},0),del=total>=3000?0:250;
+ var lines=cart.map(function(x){return "• "+x.n+" ×"+x.q+" — "+rs(x.p*x.q)}).join("\n");
+ document.getElementById("slipText").textContent="Crumb & Velvet — Order\n"+lines+"\nDelivery: "+(del?rs(del):"FREE")+"\nTotal: "+rs(total+del)+"\nName: "+name+"\nPhone: "+phone+"\nWhen: "+document.getElementById("cWhen").value;
+ document.getElementById("modal").classList.add("open");setDrawer(false);cart=[];renderCart();
+};
+document.getElementById("closeModal").onclick=function(){document.getElementById("modal").classList.remove("open")};
+document.getElementById("copySlip").onclick=function(){
+ var t=document.getElementById("slipText").textContent;
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Order slip copied")});
+};
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+</script></body></html>
